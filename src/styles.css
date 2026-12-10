@@ -1,0 +1,543 @@
+/*
+ * 独自 CSS はこの1ファイルだけ。antd の見た目は変えず、仕様書が求める寸法・配置だけを足す。
+ */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic UI',
+    Meiryo, sans-serif;
+}
+
+/* ---------------- ヘッダー ---------------- */
+.app-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.app-logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #1677ff;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+}
+.app-logo-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.88);
+  white-space: nowrap;
+}
+.header-search {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-inline-start: 24px;
+}
+.header-search .ant-input {
+  cursor: pointer;
+}
+/* ヘッダー下の罫線 */
+.ant-pro-layout .ant-layout-header.ant-pro-layout-header {
+  border-block-end: 1px solid #f0f0f0;
+}
+
+/* ---------------- サイドメニュー ---------------- */
+.ant-pro-sider {
+  border-inline-end: 1px solid #f0f0f0;
+}
+.sider-search {
+  padding: 12px 16px 4px;
+}
+.sider-search.collapsed {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 4px;
+}
+.sider-search-icon {
+  font-size: 16px;
+  padding: 8px;
+  cursor: pointer;
+  color: rgba(0, 0, 0, 0.65);
+}
+.sider-body .ant-menu-inline,
+.sider-body .ant-menu-vertical {
+  border-inline-end: none !important;
+}
+.sider-section-title {
+  padding: 12px 24px 4px;
+  font-size: 12px;
+  line-height: 20px;
+  color: rgba(0, 0, 0, 0.45);
+}
+.sider-leaf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.sider-leaf-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sider-leaf-prefix {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.45);
+  margin-inline-end: 8px;
+}
+.sider-fav-toggle {
+  visibility: hidden;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 12px;
+  padding: 4px;
+}
+.sider-fav-toggle.is-fav {
+  color: #faad14;
+}
+.ant-menu-item:hover .sider-fav-toggle {
+  visibility: visible;
+}
+.sider-footer {
+  padding: 8px;
+  border-block-start: 1px solid #f0f0f0;
+}
+.ant-pro-sider-collapsed .sider-footer {
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------------- コマンドパレット ---------------- */
+.palette-list {
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 4px 8px 8px;
+}
+.palette-caption {
+  padding: 8px 12px 4px;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.45);
+}
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.palette-item.is-active {
+  background: #e6f4ff;
+}
+.palette-item-icon {
+  color: rgba(0, 0, 0, 0.45);
+}
+.palette-footer {
+  padding: 8px 16px;
+  border-block-start: 1px solid #f0f0f0;
+}
+
+/* ---------------- 一覧画面（ListPage） ---------------- */
+.lp-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 4px 0;
+  min-height: 32px;
+}
+.lp-view-tabs > .ant-tabs-nav {
+  margin-bottom: 8px;
+}
+.lp-save-view-tab {
+  color: rgba(0, 0, 0, 0.45);
+}
+.lp-user-view-close {
+  margin-inline-start: 6px;
+  font-size: 10px;
+  color: rgba(0, 0, 0, 0.45);
+  visibility: hidden;
+}
+.ant-tabs-tab:hover .lp-user-view-close {
+  visibility: visible;
+}
+
+/*
+ * 絞り込みカード（高密度）。
+ * 1条件 = 高さ26px の枠。ラベルは枠の中の左（幅88px 固定）、入力欄は枠なしで右。
+ * 格子は列の幅を揃え、列数はカードの幅で決める（サイドメニューの開閉にも追従する）。
+ * 検索などのボタンは右端に縦に並べ、行を使わない。
+ */
+.lp-dense {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.lp-dense-main {
+  flex: 1;
+  min-width: 0;
+  container-type: inline-size;
+}
+.lp-dense-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 8px;
+}
+@container (min-width: 900px) {
+  .lp-dense-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container (min-width: 1150px) {
+  .lp-dense-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@container (min-width: 1380px) {
+  .lp-dense-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@container (min-width: 1680px) {
+  .lp-dense-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+/* たたんだ状態は1行だけ。列数からあふれる条件は出さない */
+.lp-dense.is-folded .lp-fc:nth-child(n + 4) { display: none; }
+@container (min-width: 900px) {
+  .lp-dense.is-folded .lp-fc:nth-child(4) { display: flex; }
+}
+@container (min-width: 1150px) {
+  .lp-dense.is-folded .lp-fc:nth-child(5) { display: flex; }
+}
+@container (min-width: 1380px) {
+  .lp-dense.is-folded .lp-fc:nth-child(6) { display: flex; }
+}
+@container (min-width: 1680px) {
+  .lp-dense.is-folded .lp-fc:nth-child(7) { display: flex; }
+}
+
+/* 1条件の枠 */
+.lp-fc {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  height: 26px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background: #fff;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.lp-fc.is-wide {
+  grid-column: span 2;
+}
+.lp-fc:hover {
+  border-color: #4096ff;
+}
+.lp-fc:focus-within {
+  border-color: #1677ff;
+  box-shadow: 0 0 0 2px rgba(5, 145, 255, 0.1);
+}
+.lp-fc-label {
+  flex: none;
+  width: 88px;
+  padding: 0 4px 0 10px;
+  font-size: 12px;
+  line-height: 24px;
+  color: rgba(0, 0, 0, 0.65);
+  background: #fafafa;
+  border-inline-end: 1px solid #f0f0f0;
+  /* 左端の色帯 = グループの目印 */
+  box-shadow: inset 3px 0 0 var(--g, #d9d9d9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+/* 値が入っている条件は、ラベルを青くして見分けられるようにする */
+.lp-fc.is-active {
+  border-color: #91caff;
+}
+.lp-fc.is-active .lp-fc-label {
+  background: #e6f4ff;
+  color: #0958d9;
+  font-weight: 500;
+}
+/* 常時表示ではないが、検索に使われているので一時的に出している条件 */
+.lp-fc.is-temp {
+  border-style: dashed;
+}
+.lp-fc-control {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+.lp-fc-control > * {
+  width: 100%;
+  min-width: 0;
+}
+.lp-fc-control .ant-input,
+.lp-fc-control .ant-input-number-input,
+.lp-fc-control .ant-select-selection-item,
+.lp-fc-control .ant-select-selection-placeholder,
+.lp-fc-control .ant-select-selection-search-input,
+.lp-fc-control .ant-picker-input > input {
+  font-size: 13px;
+}
+/* 日付の範囲は「2026/12/10 〜 2026/12/10」が1列に収まるよう、字を12px・余白を詰める */
+.lp-fc-control .ant-picker {
+  padding-inline: 4px;
+}
+.lp-fc-control .ant-picker-range .ant-picker-input > input {
+  font-size: 12px;
+  text-align: center;
+}
+/* 複数選択のタグは × を出さず（外すのはプルダウンか全消去）、1つ目のタグが見える幅を確保する */
+.lp-fc-control .ant-select-multiple .ant-select-selection-item {
+  font-size: 12px;
+  padding-inline: 4px;
+  margin-inline-end: 2px;
+}
+.lp-fc-control .ant-select.ant-select-multiple .ant-select-selection-overflow .ant-select-selection-item .ant-select-selection-item-remove {
+  display: none;
+}
+.lp-fc-control .ant-picker-range .ant-picker-range-separator {
+  padding-inline: 2px;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.25);
+}
+.lp-fc-range {
+  display: flex;
+  align-items: center;
+}
+.lp-fc-range .ant-input-number {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+.lp-fc-sep,
+.lp-fc-unit {
+  flex: none;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.25);
+}
+.lp-fc-unit {
+  padding-inline: 2px 8px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+/* 「その他の条件」の区切り */
+.lp-dense-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgba(0, 0, 0, 0.45);
+}
+.lp-dense-divider::after {
+  content: '';
+  flex: 1;
+  border-block-start: 1px dashed #d9d9d9;
+}
+
+/* 右端のボタン列 */
+.lp-dense-rail {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 104px;
+}
+.lp-dense-rail .ant-btn {
+  height: 26px;
+}
+.lp-dense-rail .ant-btn-link {
+  padding-inline: 0;
+  font-size: 12px;
+  gap: 4px;
+}
+.lp-dense-rail-icons {
+  display: flex;
+  justify-content: space-between;
+}
+.lp-dense.is-folded .lp-dense-rail {
+  flex-direction: row;
+  width: auto;
+  gap: 8px;
+}
+
+/* 「常に表示する条件」を選ぶポップオーバー */
+.lp-pin-chooser {
+  width: 620px;
+  max-width: calc(100vw - 80px);
+}
+.lp-pin-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-block-end: 1px solid #f0f0f0;
+}
+.lp-pin-groups {
+  columns: 3;
+  column-gap: 16px;
+  max-height: min(520px, calc(100vh - 320px));
+  overflow-y: auto;
+}
+.lp-pin-group {
+  break-inside: avoid;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 12px;
+}
+.lp-pin-group-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.45);
+}
+.lp-pin-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+/* 適用中の条件 */
+.lp-applied {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 4px;
+  min-height: 24px;
+  margin: 6px 0;
+}
+.lp-applied-tag {
+  max-width: 360px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 表: 行クリックでピーク、開いている行は #E6F4FF（ホバー中・固定列も） */
+.lp-page .ant-table-tbody > tr.ant-table-row {
+  cursor: pointer;
+}
+.lp-page .ant-table-tbody > tr.lp-row-active > td,
+.lp-page .ant-table-tbody > tr.lp-row-active:hover > td,
+.lp-page .ant-table-tbody > tr.lp-row-active > td.ant-table-cell-fix-left,
+.lp-page .ant-table-tbody > tr.lp-row-active > td.ant-table-cell-fix-right {
+  background: #e6f4ff !important;
+}
+
+/* ---------------- サイドピーク ---------------- */
+.peek-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  font-weight: 400;
+}
+.peek-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.peek-title-key {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.peek-title-name {
+  font-size: 16px;
+  font-weight: 500;
+  min-width: 0;
+}
+.peek-stats {
+  margin: 0 !important;
+  padding: 16px 24px;
+  border-block-end: 1px solid #f0f0f0;
+}
+.peek-tabs > .ant-tabs-nav {
+  padding: 0 24px;
+  margin-bottom: 0;
+}
+.peek-tabs > .ant-tabs-content-holder {
+  padding: 16px 24px 24px;
+}
+.peek-edit {
+  padding: 24px;
+}
+.peek-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0 12px;
+}
+.peek-section-title:not(:first-child) {
+  margin-top: 24px;
+}
+.desc-list .ant-descriptions-row > td {
+  padding-bottom: 12px !important;
+}
+
+/* 全画面の詳細 */
+.detail-back {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.detail-header {
+  padding: 0 24px;
+  border-block-end: 1px solid #f0f0f0;
+}
+.detail-footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 24px;
+  background: #fff;
+  border-block-start: 1px solid #f0f0f0;
+  border-radius: 0 0 8px 8px;
+}
+
+/* 表のツールバー・ページ送りの上下を詰める（1920×1080 で行数を確保するため） */
+.lp-page .ant-pro-table-list-toolbar-container {
+  padding-block: 8px !important;
+}
+.lp-page .ant-pro-card-body {
+  padding-bottom: 12px !important;
+}
+.lp-page .ant-table-wrapper .ant-table-pagination.ant-pagination {
+  margin-top: 12px !important;
+  margin-bottom: 0;
+}
+
+/* 列の設定ポップオーバー：列が数十あっても画面からはみ出さないよう、中だけスクロールさせる */
+.ant-pro-table-column-setting-overlay .ant-popover-inner-content {
+  width: 260px;
+  max-height: max(280px, calc(100vh - 520px));
+  overflow-y: auto;
+}
+.ant-pro-table-column-setting-overlay .ant-tree-treenode,
+.ant-pro-table-column-setting-overlay .ant-tree-node-content-wrapper {
+  max-width: none;
+}
+
+.ant-pro-table-column-setting-overlay .ant-pro-table-column-setting-list-item-title {
+  max-width: 170px;
+}
+
+/* 別機能のレコードへのリンク（別タブで開く印） */
+.record-link {
+  white-space: nowrap;
+}
+.record-link-icon {
+  margin-inline-start: 4px;
+  font-size: 12px;
+}
