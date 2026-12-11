@@ -32,8 +32,8 @@ export interface MenuCategory {
 const leaves = (base: string, items: [slug: string, label: string][]): MenuLeaf[] =>
   items.map(([slug, label]) => ({ path: slug === '' ? base : `${base}/${slug}`, label }));
 
-/** 仕様書 §3 の大カテゴリ 12件と小カテゴリ（全件）。 */
-export const MENU: MenuCategory[] = [
+/** 仕様書 §3 の大カテゴリ 12件と小カテゴリ（全件）。画面に出すのは下の MENU（SHOWN_CATEGORIES で絞る）。 */
+export const ALL_MENU: MenuCategory[] = [
   {
     key: 'dashboard',
     label: 'ダッシュボード',
@@ -225,6 +225,14 @@ export const MENU: MenuCategory[] = [
     ]),
   },
 ];
+
+/**
+ * サイドメニューに出す大カテゴリ。いまは試作の対象（商品・受注・会員）だけにしている（2026-12-11）。
+ * 全部に戻すときは ALL_MENU をそのまま使う。
+ */
+export const SHOWN_CATEGORIES = ['products', 'orders', 'members'];
+
+export const MENU: MenuCategory[] = ALL_MENU.filter((c) => SHOWN_CATEGORIES.includes(c.key));
 
 export interface FlatLeaf extends MenuLeaf {
   categoryKey: string;

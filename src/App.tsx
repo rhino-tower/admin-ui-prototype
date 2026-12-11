@@ -12,6 +12,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
  * 画面担当はこのファイルを編集しない。
  */
 const SCREENS: { base: string; name: string; Component: LazyExoticComponent<ComponentType> }[] = [
+  // 手本の画面。メニューには出していないが、/sample で開ける
   { base: '/sample', name: '本日の作業', Component: lazy(() => import('./pages/sample')) },
   { base: '/products', name: '商品一覧', Component: lazy(() => import('./pages/products')) },
   { base: '/orders', name: '受注一覧', Component: lazy(() => import('./pages/orders')) },
@@ -38,7 +39,7 @@ export default function App() {
   return (
     <Routes>
       <Route element={<AppLayout />}>
-        <Route index element={<Navigate to="/sample" replace />} />
+        <Route index element={<Navigate to="/products" replace />} />
         {SCREENS.map(({ base, name, Component }) => [
           <Route key={base} path={base} element={<Screen name={name} Component={Component} />} />,
           <Route key={`${base}/:id`} path={`${base}/:id`} element={<Screen name={name} Component={Component} />} />,
