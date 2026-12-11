@@ -1,9 +1,10 @@
 import { useMemo, useState, type CSSProperties } from 'react';
-import { Button, Card, Checkbox, Popover, Tooltip, Typography } from 'antd';
+import { Button, Card, Checkbox, ConfigProvider, Popover, Tooltip, Typography } from 'antd';
 import { DownOutlined, SaveOutlined, SearchOutlined, SettingOutlined, UpOutlined } from '@ant-design/icons';
 import { FilterControl } from './FilterControl';
 import { groupFilters, isEmptyFilterValue, readJson, writeJson } from './helpers';
 import type { FilterDef, FilterValue, FilterValues } from './types';
+import { denseFilterTheme } from '../../theme';
 
 /**
  * 絞り込みカードの状態。
@@ -141,28 +142,31 @@ export function FilterPanel({
 
   const folded = mode === 'folded';
   return (
-    <Card variant="borderless" className="lp-filter-card" styles={{ body: { padding: '8px 12px' } }}>
+    <Card variant="borderless" className="lp-filter-card" styles={{ body: { padding: '6px 10px' } }}>
       <div className={`lp-dense is-${mode}`}>
-        <div className="lp-dense-main">
-          {folded ? (
-            <div className="lp-dense-grid">{quick.map((d) => field(d))}</div>
-          ) : (
-            <>
-              <div className="lp-dense-grid">
-                {pinned.map((d) => field(d, { wide: true }))}
-                {mode === 'pinned' && tempShown.map((d) => field(d, { temp: true }))}
-              </div>
-              {mode === 'all' && rest.length > 0 && (
-                <>
-                  <div className="lp-dense-divider">
-                    <span>その他の条件（{rest.length}）</span>
-                  </div>
-                  <div className="lp-dense-grid">{rest.map((d) => field(d))}</div>
-                </>
-              )}
-            </>
-          )}
-        </div>
+        {/* 条件の入力欄だけ高さ 20px・文字 12px にする（theme.ts の denseFilterTheme） */}
+        <ConfigProvider theme={denseFilterTheme}>
+          <div className="lp-dense-main">
+            {folded ? (
+              <div className="lp-dense-grid">{quick.map((d) => field(d))}</div>
+            ) : (
+              <>
+                <div className="lp-dense-grid">
+                  {pinned.map((d) => field(d, { wide: true }))}
+                  {mode === 'pinned' && tempShown.map((d) => field(d, { temp: true }))}
+                </div>
+                {mode === 'all' && rest.length > 0 && (
+                  <>
+                    <div className="lp-dense-divider">
+                      <span>その他の条件（{rest.length}）</span>
+                    </div>
+                    <div className="lp-dense-grid">{rest.map((d) => field(d))}</div>
+                  </>
+                )}
+              </>
+            )}
+          </div>
+        </ConfigProvider>
 
         <div className="lp-dense-rail">
           <Button type="primary" size="small" icon={<SearchOutlined />} onClick={onSearch}>

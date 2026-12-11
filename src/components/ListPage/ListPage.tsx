@@ -312,7 +312,7 @@ function ListView<T extends object>({
           items={breadcrumb.map((b) => ({ title: b.path ? <Link to={b.path}>{b.title}</Link> : b.title }))}
         />
         <div className="lp-title-row">
-          <Typography.Title level={4} style={{ margin: 0 }}>
+          <Typography.Title level={5} style={{ margin: 0 }}>
             {title}
           </Typography.Title>
           {headerActions && <Space size={8}>{headerActions}</Space>}
@@ -381,6 +381,7 @@ function ListView<T extends object>({
             return { data: res.rows, total: res.total, success: true };
           }}
           pagination={{
+            size: 'small',
             defaultPageSize: 50,
             pageSizeOptions: [50, 100, 200],
             showSizeChanger: true,

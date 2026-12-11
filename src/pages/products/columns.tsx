@@ -31,10 +31,10 @@ export const COLUMNS: ProColumns<Product>[] = [
     width: 64,
     align: 'center',
     ellipsis: false,
-    // 28px のタイルを高さ 22px の箱に入れ、はみ出しをセルの余白に収めて行の高さ 39px を保つ
+    // 一覧の行（29px）に収まるよう、タイルは 20px にする
     render: (_, r) => (
-      <div style={{ height: 22, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <ProductThumb l1={r.categoryL1} imageCount={r.imageCount} />
+      <div style={{ height: 20, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <ProductThumb l1={r.categoryL1} imageCount={r.imageCount} size={20} />
       </div>
     ),
   },

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useState, type RefObject } from 'react';
 
 /** 本文エリア下の余白（ProLayout の content padding） */
-const PAGE_BOTTOM_PADDING = 24;
+const PAGE_BOTTOM_PADDING = 16;
 /** 開いた状態などで縦が足りないときの最低の高さ */
 const MIN_BODY_HEIGHT = 240;
 

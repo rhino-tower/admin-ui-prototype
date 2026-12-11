@@ -7,13 +7,14 @@ import dayjs from 'dayjs';
 import 'dayjs/locale/ja';
 import App from './App';
 import { proIntlJa } from './proIntl';
+import { appTheme } from './theme';
 import './styles.css';
 
 dayjs.locale('ja');
 
 createRoot(document.getElementById('root')!).render(
   <>
-    <ConfigProvider locale={jaJP} theme={{ token: { colorPrimary: '#1677FF' } }} button={{ autoInsertSpace: false }}>
+    <ConfigProvider locale={jaJP} theme={appTheme} button={{ autoInsertSpace: false }}>
       <ProConfigProvider intl={proIntlJa}>
         <AntdApp>
           <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>

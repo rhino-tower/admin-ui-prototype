@@ -8,7 +8,7 @@ import { CommandPalette } from './CommandPalette';
 import { SiderCollapseButton, SiderMenuBody, SiderSearch } from './SiderMenu';
 import { useFeatureTabName } from '../components/RecordLink';
 
-export const HEADER_HEIGHT = 56;
+export const HEADER_HEIGHT = 48;
 export const SIDER_WIDTH = 240;
 
 function Logo() {
@@ -65,7 +65,7 @@ export function AppLayout() {
           header: { colorBgHeader: '#FFFFFF', heightLayoutHeader: HEADER_HEIGHT },
           sider: { colorMenuBackground: '#FFFFFF', paddingInlineLayoutMenu: 0, paddingBlockLayoutMenu: 0 },
         }}
-        contentStyle={{ padding: 24 }}
+        contentStyle={{ padding: '12px 16px 16px' }}
         headerTitleRender={() => (
           <a onClick={() => navigate('/')} style={{ display: 'flex', alignItems: 'center' }}>
             <Logo />

@@ -50,12 +50,12 @@ body {
   border-inline-end: 1px solid #f0f0f0;
 }
 .sider-search {
-  padding: 12px 16px 4px;
+  padding: 8px 12px 2px;
 }
 .sider-search.collapsed {
   display: flex;
   justify-content: center;
-  padding: 12px 0 4px;
+  padding: 8px 0 2px;
 }
 .sider-search-icon {
   font-size: 16px;
@@ -68,9 +68,9 @@ body {
   border-inline-end: none !important;
 }
 .sider-section-title {
-  padding: 12px 24px 4px;
-  font-size: 12px;
-  line-height: 20px;
+  padding: 6px 16px 0;
+  font-size: 11px;
+  line-height: 18px;
   color: rgba(0, 0, 0, 0.45);
 }
 .sider-leaf {
@@ -92,7 +92,7 @@ body {
   visibility: hidden;
   color: rgba(0, 0, 0, 0.45);
   font-size: 12px;
-  padding: 4px;
+  padding: 2px 4px;
 }
 .sider-fav-toggle.is-fav {
   color: #faad14;
@@ -101,7 +101,7 @@ body {
   visibility: visible;
 }
 .sider-footer {
-  padding: 8px;
+  padding: 2px 4px;
   border-block-start: 1px solid #f0f0f0;
 }
 .ant-pro-sider-collapsed .sider-footer {
@@ -146,11 +146,20 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin: 4px 0;
-  min-height: 32px;
+  margin: 2px 0;
+  min-height: 26px;
+}
+/* 見出しの右のボタン（CSV 取込など）は 26px に詰める */
+.lp-title-row .ant-btn {
+  height: 26px;
+  padding-inline: 10px;
+  font-size: 13px;
 }
 .lp-view-tabs > .ant-tabs-nav {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
+}
+.lp-view-tabs .ant-tabs-tab {
+  font-size: 13px;
 }
 .lp-save-view-tab {
   color: rgba(0, 0, 0, 0.45);
@@ -167,7 +176,7 @@ body {
 
 /*
  * 絞り込みカード（高密度）。
- * 1条件 = 高さ26px の枠。ラベルは枠の中の左（幅88px 固定）、入力欄は枠なしで右。
+ * 1条件 = 高さ22px の枠（入力欄 20px・文字 12px）。ラベルは枠の中の左（幅88px 固定）、入力欄は枠なしで右。
  * 格子は列の幅を揃え、列数はカードの幅で決める（サイドメニューの開閉にも追従する）。
  * 検索などのボタンは右端に縦に並べ、行を使わない。
  */
@@ -184,7 +193,7 @@ body {
 .lp-dense-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px 8px;
+  gap: 3px 6px;
 }
 @container (min-width: 900px) {
   .lp-dense-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -218,7 +227,7 @@ body {
   display: flex;
   align-items: stretch;
   min-width: 0;
-  height: 26px;
+  height: 22px;
   border: 1px solid #d9d9d9;
   border-radius: 4px;
   background: #fff;
@@ -240,7 +249,7 @@ body {
   width: 88px;
   padding: 0 4px 0 10px;
   font-size: 12px;
-  line-height: 24px;
+  line-height: 20px;
   color: rgba(0, 0, 0, 0.65);
   background: #fafafa;
   border-inline-end: 1px solid #f0f0f0;
@@ -280,7 +289,7 @@ body {
 .lp-fc-control .ant-select-selection-placeholder,
 .lp-fc-control .ant-select-selection-search-input,
 .lp-fc-control .ant-picker-input > input {
-  font-size: 13px;
+  font-size: 12px;
 }
 /* 日付の範囲は「2026/12/10 〜 2026/12/10」が1列に収まるよう、字を12px・余白を詰める */
 .lp-fc-control .ant-picker {
@@ -345,11 +354,11 @@ body {
   flex: none;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   width: 104px;
 }
 .lp-dense-rail .ant-btn {
-  height: 26px;
+  height: 22px;
 }
 .lp-dense-rail .ant-btn-link {
   padding-inline: 0;
@@ -410,9 +419,9 @@ body {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  row-gap: 4px;
-  min-height: 24px;
-  margin: 6px 0;
+  row-gap: 2px;
+  min-height: 22px;
+  margin: 4px 0;
 }
 .lp-applied-tag {
   max-width: 360px;
@@ -508,13 +517,13 @@ body {
 
 /* 表のツールバー・ページ送りの上下を詰める（1920×1080 で行数を確保するため） */
 .lp-page .ant-pro-table-list-toolbar-container {
-  padding-block: 8px !important;
+  padding-block: 4px !important;
 }
 .lp-page .ant-pro-card-body {
-  padding-bottom: 12px !important;
+  padding-bottom: 8px !important;
 }
 .lp-page .ant-table-wrapper .ant-table-pagination.ant-pagination {
-  margin-top: 12px !important;
+  margin-top: 8px !important;
   margin-bottom: 0;
 }
 
@@ -540,4 +549,29 @@ body {
 .record-link-icon {
   margin-inline-start: 4px;
   font-size: 12px;
+}
+
+/* 表の中のステータスタグは 20px に詰める（行の高さ 29px に収める） */
+.lp-page .ant-table-tbody .ant-tag {
+  line-height: 18px;
+  font-size: 12px;
+  padding-inline: 6px;
+  margin-inline-end: 4px;
+}
+.lp-page .ant-table-thead > tr > th {
+  font-size: 13px;
+}
+/* 表の行は 4px + 20px + 4px + 罫線 1px = 29px にそろえる（チェックボックスも 20px に収める） */
+.lp-page .ant-table-tbody > tr > td,
+.lp-page .ant-table-tbody .ant-checkbox-wrapper,
+.lp-page .ant-table-tbody .ant-table-cell-content,
+.lp-page .ant-table-tbody .ant-typography {
+  line-height: 20px;
+}
+/* 絞り込みの複数選択は既定だと 24px になるので、20px に収める */
+.lp-fc-control .ant-select-multiple .ant-select-selector {
+  height: 20px;
+  min-height: 0;
+  padding-block: 0;
+  overflow: hidden;
 }

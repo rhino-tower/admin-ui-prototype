@@ -4,7 +4,7 @@ import { Tag } from 'antd';
 import { PictureOutlined } from '@ant-design/icons';
 import { categoryColor } from '../../mock/products';
 
-/** 一覧の「画像」列: 28px の角丸タイル（カテゴリの色＋頭文字）。画像なしは灰色のアイコン */
+/** 一覧の「画像」列: 角丸タイル（既定 28px、一覧の行では 20px。カテゴリの色＋頭文字）。画像なしは灰色のアイコン */
 export function ProductThumb({ l1, imageCount, size = 28 }: { l1: string; imageCount: number; size?: number }) {
   const base: CSSProperties = {
     width: size,
